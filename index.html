@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merlyn Preview Hub — game, bunyi &amp; canvas</title>
+<meta name="description" content="Hub preview Merlyn: 176 game canvas, arcade retro, dan soundboard viral. Link dalam WhatsApp tunjuk preview card — tap untuk buka dalam browser.">
+<!-- Open Graph: ini yang WhatsApp baca untuk tunjuk preview card (tajuk + gambar).
+     Bila hub ni di-host secara public, og:image akan resolve ke URL penuh hub. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merlyn Preview Hub — game, bunyi & canvas">
+<meta property="og:description" content="176 game canvas, arcade retro, dan soundboard viral. Tap link dalam WhatsApp untuk main dalam browser.">
+<meta property="og:url" content="https://muhdmunir961-byte.github.io/merlyn-playground/">
+<meta property="og:image" content="https://muhdmunir961-byte.github.io/merlyn-playground/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0a141e; color: #eef; margin: 0; padding: 16px; }
+  h1 { color: #00ffb4; margin: 0 0 4px; font-size: 26px; }
+  p.sub { color: #9ab; margin: 0 0 16px; }
+  .card { background: #12202e; border: 1px solid #234; border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .card h2 { margin: 0 0 6px; font-size: 18px; }
+  .card p { color: #bcd; margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+  a.big { display: inline-block; background: #00ffb4; color: #06281c; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; margin: 4px 4px 4px 0; }
+  a.big.ghost { background: transparent; color: #00ffb4; border: 1px solid #00ffb4; }
+  .sounds { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.snd { background: #1c3044; color: #fff; border: 1px solid #335; border-radius: 8px; padding: 10px 12px; font-size: 14px; cursor: pointer; }
+  button.snd:active { background: #00ffb4; color: #06281c; }
+  .note { font-size: 13px; color: #8a9; line-height: 1.6; }
+  audio { width: 100%; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>🎮 Merlyn Preview Hub</h1>
+<p class="sub">Game, bunyi &amp; canvas — untuk grup WhatsApp toko meyrn.</p>
+
+<div class="card">
+  <h2>🕹️ Pixel Playground — 176 game canvas</h2>
+  <p>Snake, 2048, Breakout, Pong, Memory Match dan 170+ lagi. HTML + CSS + JavaScript saja, tiada build, tiada sign-up. Main dengan satu jari, fullscreen pun boleh.</p>
+  <a class="big" href="https://uxp70.github.io/p/pixel-playground/">▶ Main Pixel Playground</a>
+  <p class="note">Repo: github.com/uxp70/pixel-playground (clone tempatan: merlyn-playground/pixel-playground)</p>
+</div>
+
+<div class="card">
+  <h2>👾 Rewind Arcade — arcade retro</h2>
+  <p>Arcade browser React + TypeScript + Vite: game canvas + bunyi Web Audio, gaya ES-DE. Build: <code>npm install</code> + <code>npm run build</code> dalam folder <code>arcade/</code>.</p>
+  <a class="big" href="https://bamr87.github.io/rewind-arcade/">▶ Main Rewind Arcade</a>
+  <p class="note">Repo: github.com/bamr87/rewind-arcade (clone tempatan: merlyn-playground/rewind-arcade)</p>
+</div>
+
+<div class="card">
+  <h2>🔊 Soundboard viral — plinkfx</h2>
+  <p>274 sound effect game (CC0), synthesize Web Audio — tiada file audio. Tekan untuk dengar demo (bunyi synthesize dalam browser). Fail WAV sebenar ada di bawah.</p>
+  <div class="sounds" id="sounds"></div>
+  <p class="note">Galeri penuh plinkfx: <a href="https://maximilianfeix.github.io/plinkfx/" style="color:#00ffb4">maximilianfeix.github.io/plinkfx/</a></p>
+  <h3 style="margin:14px 0 4px;font-size:15px">Fail WAV sebenar (render dari plinkfx 0.3.0)</h3>
+  <p class="note">coin.wav — 0.66s &nbsp;·&nbsp; success.wav — 0.70s &nbsp;·&nbsp; jump.wav — 0.18s</p>
+  <audio controls src="sfx/coin.wav"></audio>
+  <audio controls src="sfx/success.wav"></audio>
+  <audio controls src="sfx/jump.wav"></audio>
+</div>
+
+<div class="card">
+  <h2>ℹ️ Macam mana preview dalam WhatsApp?</h2>
+  <p class="note">
+    • Link yang merlyn hantar dalam grup akan tunjuk <b>preview card</b> (tajuk + gambar) terus dalam WhatsApp — sebab bot dah on link preview.<br>
+    • Tap card tu → buka dalam browser phone. <b>Canvas tak boleh jalan dalam bubble WhatsApp</b> — WhatsApp cuma benarkan text, gambar, video, audio dan link.<br>
+    • Link YouTube pun sama: preview card keluar, tap → buka YouTube. Video yang main terus dalam WhatsApp hanyalah fail video/audio yang dihantar sebagai media.<br>
+    • Hub ni kena host secara public (contoh: GitHub Pages / Coolify) supaya WhatsApp boleh baca OG image-nya. Link localhost takkan preview dalam WA.
+  </p>
+</div>
+
+<script>
+// Demo soundboard — bunyi synthesize sendiri dengan Web Audio, tiada fail luar.
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const sounds = [
+  ['coin', 988, 1319, 0.12], ['success', 523, 784, 0.15], ['jump', 300, 700, 0.12],
+  ['pop', 600, 900, 0.08], ['click', 800, 800, 0.05], ['laser', 1200, 200, 0.15],
+  ['explosion', 150, 60, 0.3], ['powerup', 440, 880, 0.2], ['gem', 1047, 1568, 0.15],
+  ['heart', 660, 660, 0.1], ['key', 1200, 1500, 0.08], ['land', 200, 120, 0.1],
+  ['notify', 880, 1175, 0.12], ['error', 220, 160, 0.2], ['confirm', 523, 659, 0.12],
+  ['ka-ching', 1319, 1760, 0.1]
+];
+const box = document.getElementById('sounds');
+sounds.forEach(([name, f1, f2, dur]) => {
+  const b = document.createElement('button');
+  b.className = 'snd'; b.textContent = '🔊 ' + name;
+  b.onclick = () => {
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(f1, t);
+    o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+  };
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>
